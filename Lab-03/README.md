@@ -7,6 +7,7 @@ This lab demonstrates Python testing using pytest. It covers assertions, collect
 ## Project Structure
 ```text
 LAB-03/
+├── README.md
 ├── pytest.ini
 ├── shopping.py
 ├── test_assertions.py
