@@ -7,9 +7,8 @@ This lab demonstrates Python testing using pytest. It covers assertions, collect
 ## Project Structure
 ```text
 LAB-03/
-├── shopping.py
-├── strict_demo.py
 ├── pytest.ini
+├── shopping.py
 ├── test_assertions.py
 ├── test_collections.py
 ├── test_conditional.py
@@ -17,6 +16,7 @@ LAB-03/
 ├── test_markers.py
 ├── test_shopping.py
 ├── test_skips.py
+├── test_strict.py
 └── test_xfail.py
 ```
 
