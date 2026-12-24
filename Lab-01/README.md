@@ -19,10 +19,10 @@ This lab introduces the fundamentals of automated software testing using Python 
 Lab-01/
 ├── README.md
 ├── calculator.py
-├── test_first.py
 ├── test_calculator.py
-├── test_failing.py
 ├── test_exceptions.py
+├── test_failing.py
+├── test_first.py
 └── test_output.py
 ```
 
