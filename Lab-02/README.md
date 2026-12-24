@@ -13,20 +13,21 @@ This lab focuses on writing effective and reliable automated test cases using Py
 - Perform positive and negative testing.
 
 ## Project Structure
-
+```text
 Lab-02/
 ├── README.md
 ├── bank.py
-├── test_bank.py
-├── test_bad_example.py
-├── test_dependent.py
-├── test_independent.py
 ├── grades.py
+├── test_bad_example.py
+├── test_bank.py
+├── test_dependent.py
 ├── test_grades.py
+├── test_independent.py
 ├── test_named.py
-├── validators.py
+├── test_negative.py
 ├── test_positive.py
-└── test_negative.py
+└── validators.py
+```
 
 ## Exercises
 
