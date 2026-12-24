@@ -1,4 +1,4 @@
-# Lab 1 – Testing Fundamentals and Your First Automated Test
+# Lab 1 – Testing Fundamentals 
 ## Overview
 
 This lab introduces the fundamentals of automated software testing using Python and pytest. It covers writing test functions, using assertions, testing calculator functions, understanding test results, and handling exceptions.
