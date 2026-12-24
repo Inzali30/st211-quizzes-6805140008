@@ -24,6 +24,7 @@ Lab-01/
 ├── test_failing.py
 ├── test_exceptions.py
 └── test_output.py
+```
 
 ## Files Description
 
