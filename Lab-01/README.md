@@ -15,6 +15,7 @@ This lab introduces the fundamentals of automated software testing using Python 
 
 ## Project Structure
 
+```text
 Lab-01/
 ├── README.md
 ├── calculator.py
