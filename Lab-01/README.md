@@ -1,11 +1,10 @@
-# Lab 1 – Testing Fundamentals 
-## Overview
+# Lab 1 – Testing Fundamentals
 
+## Overview
 This lab introduces the fundamentals of automated software testing using Python and pytest. It covers writing test functions, using assertions, testing calculator functions, understanding test results, and handling exceptions.
 
 ## Learning Objectives
-
-- Set up a Python virtual environment and install pytest.
+- Set up a Python environment and install pytest.
 - Write and execute automated test functions.
 - Understand assertions and test results.
 - Apply the Arrange, Act, Assert (AAA) testing pattern.
@@ -26,16 +25,25 @@ Lab-01/
 └── test_output.py
 ```
 
-## Files Description
+## File Descriptions
 
 | File | Description |
 |---|---|
 | calculator.py | Contains basic calculator functions. |
 | test_first.py | Tests arithmetic, strings, and lists. |
-| test_calculator.py | Tests calculator functions and AAA pattern. |
+| test_calculator.py | Tests calculator functions using the AAA pattern. |
 | test_failing.py | Demonstrates failing tests and corrections. |
 | test_exceptions.py | Tests exception handling. |
 | test_output.py | Demonstrates print output during testing. |
+
+## Topics Covered
+
+1. **Basic Testing:** Writing and executing test functions using pytest.
+2. **Assertions:** Checking expected results using Python assert statements.
+3. **AAA Pattern:** Organizing tests into Arrange, Act, and Assert steps.
+4. **Test Failures:** Identifying and correcting failed tests.
+5. **Exception Testing:** Using `pytest.raises()` to verify expected exceptions.
+6. **Test Output:** Displaying print statements during test execution.
 
 ## Requirements
 
@@ -44,31 +52,43 @@ Lab-01/
 
 Install pytest:
 
-    pip install pytest
+```bash
+pip install pytest
+```
 
 ## How to Run Tests
 
 Run all tests:
 
-    pytest -v
+```bash
+pytest -v
+```
 
 Run a specific test file:
 
-    pytest test_calculator.py -v
+```bash
+pytest test_calculator.py -v
+```
 
 Display print output:
 
-    pytest test_output.py -s
+```bash
+pytest test_output.py -s
+```
 
 Run a specific test:
 
-    pytest test_first.py::test_addition -v
+```bash
+pytest test_first.py::test_addition -v
+```
 
 ## Test Results
 
 All 12 automated tests passed successfully.
 
-    12 passed
+```text
+12 passed
+```
 
 ## Conclusion
 
