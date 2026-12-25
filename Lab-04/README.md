@@ -7,18 +7,20 @@ This lab demonstrates the use of Pytest fixtures in Python testing. It covers se
 ## Project Structure
 ```text
 LAB-04/
+│
+├── README.md
 ├── bank.py
 ├── conftest.py
-├── test_before.py
 ├── test_after.py
-├── test_teardown.py
+├── test_before.py
 ├── test_db_style.py
+├── test_factory.py
+├── test_factory_advanced.py
 ├── test_scope.py
 ├── test_session.py
 ├── test_shared_a.py
 ├── test_shared_b.py
-├── test_factory.py
-└── test_factory_advanced.py
+└── test_teardown.py
 ```
 
 ## Topics Covered
