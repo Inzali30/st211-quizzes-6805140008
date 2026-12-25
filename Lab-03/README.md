@@ -1,12 +1,22 @@
-
 # Lab 03 – Pytest Testing
 
 ## Overview
+
 This lab demonstrates Python testing using pytest. It covers assertions, collections, floating-point comparisons, conditional testing, test markers, skipped tests, expected failures, and a Shopping Cart application.
 
+## Learning Objectives
+
+- Understand different pytest assertions.
+- Test lists, dictionaries, and collections.
+- Compare floating-point values using pytest.
+- Apply conditional testing and test markers.
+- Understand skipped tests, XFail, and XPass.
+- Test application functionality using pytest.
+
 ## Project Structure
+
 ```text
-LAB-03/
+Lab-03/
 ├── README.md
 ├── pytest.ini
 ├── shopping.py
@@ -20,6 +30,22 @@ LAB-03/
 ├── test_strict.py
 └── test_xfail.py
 ```
+
+## File Descriptions
+
+| File | Description |
+|---|---|
+| pytest.ini | Contains pytest configuration and test markers. |
+| shopping.py | Contains the ShoppingCart application. |
+| test_assertions.py | Tests different assertion methods. |
+| test_collections.py | Tests lists, dictionaries, and sets. |
+| test_conditional.py | Demonstrates conditional test execution. |
+| test_floats.py | Tests floating-point comparisons. |
+| test_markers.py | Demonstrates smoke, slow, and regression markers. |
+| test_shopping.py | Tests ShoppingCart functionality. |
+| test_skips.py | Demonstrates skipped tests. |
+| test_strict.py | Demonstrates strict test behavior. |
+| test_xfail.py | Demonstrates expected failures and unexpected passes. |
 
 ## Topics Covered
 
@@ -41,6 +67,17 @@ The `shopping.py` file contains a `ShoppingCart` class with three main methods:
 - `count()` – Returns the number of items.
 
 The `test_shopping.py` file tests these functions.
+
+## Requirements
+
+- Python 3
+- pytest
+
+Install pytest:
+
+```bash
+pip install pytest
+```
 
 ## Running the Tests
 
@@ -69,6 +106,12 @@ The test suite produced the following results:
 | XFailed | 1 |
 | XPassed | 1 |
 | **Total** | **25** |
+
+**Explanation:**
+- **Passed:** Tests completed successfully.
+- **Skipped:** Tests were intentionally not executed.
+- **XFailed:** Tests failed as expected.
+- **XPassed:** Tests passed even though failure was expected.
 
 ## Conclusion
 
