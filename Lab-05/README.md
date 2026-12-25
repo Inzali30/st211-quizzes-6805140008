@@ -200,8 +200,6 @@ pytest -v
 
 The final passed, failed, skipped, and expected-failure counts can be recorded after executing the complete test suite.
 
-## Test Results
-
 The complete test suite produced the following results:
 
 | Result | Count |
