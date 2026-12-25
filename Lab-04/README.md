@@ -5,9 +5,8 @@
 This lab demonstrates the use of Pytest fixtures in Python testing. It covers setup and teardown, fixture scopes, shared fixtures using `conftest.py`, database-style fixtures, and factory fixtures.
 
 ## Project Structure
-
+```text
 LAB-04/
-│
 ├── bank.py
 ├── conftest.py
 ├── test_before.py
@@ -20,6 +19,7 @@ LAB-04/
 ├── test_shared_b.py
 ├── test_factory.py
 └── test_factory_advanced.py
+```
 
 ## Topics Covered
 
@@ -43,7 +43,7 @@ Run all tests using:
 - Failed: 0
 - Skipped: 0
 
-**Actual Test Result:** 23 passed in 0.01s
+**Actual Test Result:** 23 passed
 
 ## Conclusion
 
