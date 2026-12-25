@@ -19,24 +19,24 @@ This lab introduces parameterized and data-driven testing using Python and pytes
 ```text
 Lab-05/
 ├── README.md
-├── mathutils.py
-├── test_param.py
-├── test_factorial.py
-├── test_multi.py
 ├── discount.py
-├── test_discount.py
-├── test_discount_errors.py
-├── test_default_ids.py
-├── test_custom_ids.py
-├── test_param_ids.py
-├── test_param_marks.py
-├── test_param_fixture.py
+├── logins.csv
+├── mathutils.py
 ├── test_browsers.py
 ├── test_cases.json
+├── test_csv_driven.py
+├── test_custom_ids.py
 ├── test_data_driven.py
-├── logins.csv
-├── validate.py
-└── test_csv_driven.py
+├── test_default_ids.py
+├── test_discount.py
+├── test_discount_errors.py
+├── test_factorial.py
+├── test_multi.py
+├── test_param.py
+├── test_param_fixture.py
+├── test_param_ids.py
+├── test_param_marks.py
+└── validate.py
 ```
 
 ## File Descriptions
