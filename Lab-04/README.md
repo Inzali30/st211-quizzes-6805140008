@@ -7,7 +7,6 @@ This lab demonstrates the use of Pytest fixtures in Python testing. It covers se
 ## Project Structure
 ```text
 LAB-04/
-│
 ├── README.md
 ├── bank.py
 ├── conftest.py
