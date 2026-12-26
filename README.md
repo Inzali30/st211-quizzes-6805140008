@@ -6,8 +6,8 @@ All work is arranged into separate folders based on lab and quiz numbers for eas
 
 ## Author Information
 
-- **Name:** Chu Myat Sandi Tun
-- **Student ID:** 6805140003
+- **Name:** Hnin Inzali
+- **Student ID:** 6805140008
 
 ## Folder Organization
 
