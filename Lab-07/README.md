@@ -259,9 +259,7 @@ python -m pytest --cov=shipping test_misleading.py
 
 **Actual result:**
 
-```text
-**Actual result:**
-
+```test
 - 1 test passed.
 - Coverage: 58.82% (displayed as 59%).
 - Coverage threshold failure: the required 80% was not reached.
