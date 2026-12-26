@@ -184,7 +184,7 @@ Enable branch coverage:
 python -m pytest --cov=access --cov-branch --cov-report=term-missing test_access_weak.py
 ```
 
-During the exercise, an intermediate run showed 90% coverage with one partial branch. Later runs showed 100% coverage for the current version of the access code.
+The initial weak tests achieved 100% statement coverage but did not cover every branch. An intermediate branch coverage run showed 90% coverage with one partial branch. After the access code and test setup were updated, the later run showed 100% branch coverage.
 
 Run the complete access tests:
 
@@ -260,9 +260,11 @@ python -m pytest --cov=shipping test_misleading.py
 **Actual result:**
 
 ```text
-1 passed
-Coverage: 59%
-Coverage failure: required 80% was not reached.
+**Actual result:**
+
+- 1 test passed.
+- Coverage: 58.82% (displayed as 59%).
+- Coverage threshold failure: the required 80% was not reached.
 ```
 
 The test assertion passed, but the coverage command returned a failure because the measured shipping coverage was below the configured threshold.
