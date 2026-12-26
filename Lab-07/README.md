@@ -30,9 +30,6 @@ The exercises explore statement coverage, branch coverage, coverage reports, con
     ├── test_shipping_complete.py
     └── utils.py
     
-
-*Note: The `htmlcov/` folder is generated locally when the HTML coverage report is created. It is not included in this GitHub repository.*
-
 ## 4. File Descriptions
 
 | File | Description |
