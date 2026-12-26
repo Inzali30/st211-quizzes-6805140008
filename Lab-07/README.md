@@ -2,18 +2,18 @@
 
 ## 1. Overview
 
-This lab explores how code coverage can be used to evaluate software testing. Using Python, pytest, and pytest-cov, coverage reports are generated to identify which parts of a program have been tested and which still need attention.
+This lab focuses on measuring code coverage to understand how much of a program is executed during testing. Using Python, pytest, and pytest-cov, coverage reports are generated to identify untested sections of code and improve test quality.
 
-The exercises cover statement coverage, branch coverage, coverage configuration, and the importance of writing meaningful test cases.
+The exercises explore statement coverage, branch coverage, coverage reports, configuration settings, and the limitations of relying only on coverage percentages.
 
 ## 2. Learning Objectives
 
 - Install and use pytest-cov.
-- Generate and understand coverage reports.
-- Identify untested code and improve test cases.
-- Understand statement coverage and branch coverage.
+- Generate and interpret terminal and HTML coverage reports.
+- Identify untested statements and improve test cases.
+- Understand the difference between statement coverage and branch coverage.
 - Configure coverage settings and minimum coverage requirements.
-- Recognize the limitations of coverage percentages.
+- Recognize why high coverage does not always mean good testing.
 
 ## 3. Project Structure
 
@@ -28,29 +28,42 @@ The exercises cover statement coverage, branch coverage, coverage configuration,
     ├── test_misleading.py
     ├── test_shipping.py
     ├── test_shipping_complete.py
-    └──  utils.py
+    └── utils.py
+    
 
-*Note: The HTML coverage report is generated locally in the `htmlcov/` folder and is not included in this repository.*
+*Note: The `htmlcov/` folder is generated locally when the HTML coverage report is created. It is not included in this GitHub repository.*
 
 ## 4. File Descriptions
 
 | File | Description |
 |---|---|
-| `access.py` | Contains the access control function. |
+| `access.py` | Contains the user access control function. |
 | `shipping.py` | Handles shipping cost calculations and free shipping eligibility. |
 | `utils.py` | Demonstrates excluding selected code from coverage measurement. |
-| `test_access_complete.py` | Tests all access control conditions. |
-| `test_access_weak.py` | Demonstrates incomplete branch testing. |
-| `test_misleading.py` | Shows why executing code without meaningful assertions is insufficient. |
+| `test_access_complete.py` | Tests the access control conditions. |
+| `test_access_weak.py` | Demonstrates the limitations of incomplete branch testing. |
+| `test_misleading.py` | Demonstrates a test that executes code without properly verifying its result. |
 | `test_shipping.py` | Tests basic and express shipping calculations. |
-| `test_shipping_complete.py` | Covers additional shipping conditions and error handling. |
-| `.coveragerc` | Contains the coverage measurement configuration. |
+| `test_shipping_complete.py` | Tests additional shipping conditions and error handling. |
+| `.coveragerc` | Stores coverage configuration settings. |
 
 ## 5. Practical Exercises
 
-### Step 1 – Initial Coverage Measurement
+### Step 1 – Installing and Running Coverage
 
-Installed pytest and pytest-cov to measure how much of the source code is executed during testing.
+Created a virtual environment and installed pytest and pytest-cov.
+
+Create the environment:
+
+```bash
+python3 -m venv venv
+```
+
+Activate it:
+
+```bash
+source venv/bin/activate
+```
 
 Install the required packages:
 
@@ -58,28 +71,54 @@ Install the required packages:
 pip install pytest pytest-cov
 ```
 
+Check the pytest version:
+
+```bash
+pytest --version
+```
+
+Initially, running pytest directly with the coverage options returned an unrecognized argument error. After checking the installation, the tests were successfully executed using `python -m pytest`.
+
 Run the initial shipping tests:
 
 ```bash
 python -m pytest --cov=shipping test_shipping.py
 ```
 
-The initial tests covered basic and express shipping calculations but left some conditions untested.
+**Actual result:**
 
-### Step 2 – Coverage Reports
+- 2 tests passed.
+- 11 statements were measured.
+- 3 statements were missed.
+- Coverage: 73%.
 
-Used terminal reports to identify missing lines and understand which parts of the program needed additional tests.
+### Step 2 – Reading Coverage Reports
 
-Display uncovered line numbers:
+Used terminal reports to identify uncovered lines.
+
+Display missing line numbers:
 
 ```bash
 python -m pytest --cov=shipping --cov-report=term-missing test_shipping.py
 ```
 
-Generate an HTML report:
+**Actual result:**
+
+| Module | Statements | Missing | Coverage | Missing Lines |
+|---|---:|---:|---:|---|
+| `shipping.py` | 11 | 3 | 73% | 3, 11, 17 |
+
+Generate an HTML coverage report:
 
 ```bash
 python -m pytest --cov=shipping --cov-report=html test_shipping.py
+```
+
+**Actual result:**
+
+```text
+Coverage HTML written to dir htmlcov
+2 passed
 ```
 
 Open the report:
@@ -88,13 +127,19 @@ Open the report:
 open htmlcov/index.html
 ```
 
-The HTML report provides a visual view of covered and uncovered source code. It is generated locally and does not need to be uploaded to GitHub unless required.
+The generated HTML report displays covered and uncovered source code. The source was also inspected using:
 
-### Step 3 – Improving Test Coverage
+```bash
+cat -n shipping.py
+```
 
-Added test cases to cover the conditions that were missing from the initial shipping tests.
+The missing lines corresponded to invalid weight handling, the heavy-package surcharge, and the free shipping function.
 
-The additional cases included:
+### Step 3 – Finding and Fixing Coverage Gaps
+
+Added additional test cases to cover the previously missed shipping conditions.
+
+The new tests included:
 
 - Invalid shipping weight.
 - Heavy-package surcharge.
@@ -108,33 +153,64 @@ Run the completed shipping tests:
 python -m pytest --cov=shipping --cov-report=term-missing test_shipping_complete.py
 ```
 
-The completed tests achieved 100% statement and branch coverage for `shipping.py`.
+**Actual result:**
+
+| Module | Statements | Missing | Coverage |
+|---|---:|---:|---:|
+| `shipping.py` | 11 | 0 | 100% |
+
+```text
+5 passed
+100% coverage
+```
 
 ### Step 4 – Branch Coverage
 
-Used the access control example to compare statement coverage with branch coverage.
+Used an access control example to compare statement coverage and branch coverage.
 
-The weak test cases demonstrate that executing every statement does not necessarily mean every possible decision outcome has been tested.
+First, run the weak access tests without branch measurement:
 
-Run the weak tests:
+```bash
+python -m pytest --cov=access --cov-report=term-missing test_access_weak.py
+```
+
+**Actual result:**
+
+```text
+2 passed
+access.py: 100% statement coverage
+```
+
+Enable branch coverage:
 
 ```bash
 python -m pytest --cov=access --cov-branch --cov-report=term-missing test_access_weak.py
 ```
 
-Additional test cases were then created to cover all combinations of user roles and account activity.
+During the exercise, an intermediate run showed 90% coverage with one partial branch. Later runs showed 100% coverage for the current version of the access code.
 
-Run the complete tests:
+Run the complete access tests:
 
 ```bash
 python -m pytest --cov=access --cov-branch --cov-report=term-missing test_access_complete.py
 ```
 
-The complete tests achieved 100% branch coverage for `access.py`.
+**Final actual result:**
+
+| Module | Statements | Missing | Branches | Partial Branches | Coverage |
+|---|---:|---:|---:|---:|---:|
+| `access.py` | 5 | 0 | 2 | 0 | 100% |
+
+```text
+4 passed
+100% coverage
+```
+
+The complete test cases cover the different combinations of administrator status and account activity.
 
 ### Step 5 – Coverage Configuration and Limitations
 
-Created `.coveragerc` to keep coverage settings in one place.
+Created `.coveragerc` to manage coverage settings consistently.
 
 The configuration includes:
 
@@ -144,43 +220,87 @@ The configuration includes:
 - Setting an 80% minimum coverage requirement.
 - Defining the HTML report directory.
 
-Check the minimum coverage requirement:
+The coverage configuration was applied automatically when running the tests.
+
+Run the shipping tests with the configuration:
+
+```bash
+python -m pytest --cov=shipping test_shipping_complete.py
+```
+
+**Actual result:**
+
+```text
+Required test coverage of 80% reached.
+Total coverage: 100%
+5 passed
+```
+
+Check the minimum coverage requirement explicitly:
 
 ```bash
 python -m pytest --cov=shipping --cov-fail-under=80 test_shipping_complete.py
 ```
 
-The `utils.py` example demonstrates how `# pragma: no cover` excludes selected code from coverage measurement.
+**Actual result:**
 
-The `test_misleading.py` example shows that a test may execute code and increase coverage without properly checking whether the result is correct.
+```text
+Required test coverage of 80% reached.
+Total coverage: 100%
+5 passed
+```
 
-## 6. Key Concepts
+#### Misleading Test Example
+
+The `test_misleading.py` file demonstrates that executing code does not necessarily mean its behavior has been properly verified.
+
+Run the test:
+
+```bash
+python -m pytest --cov=shipping test_misleading.py
+```
+
+**Actual result:**
+
+```text
+1 passed
+Coverage: 59%
+Coverage failure: required 80% was not reached.
+```
+
+The test assertion passed, but the coverage command returned a failure because the measured shipping coverage was below the configured threshold.
+
+This demonstrates that coverage measures code execution rather than the quality of test assertions.
+
+The `utils.py` example also demonstrates the use of `# pragma: no cover` to exclude selected code from coverage measurement.
+
+## 6. Key Concepts and Techniques
 
 | Concept | Description |
 |---|---|
-| Statement Coverage | Measures how many executable statements have been run. |
-| Branch Coverage | Measures whether decision outcomes have been tested. |
+| Statement Coverage | Measures whether executable statements have been run. |
+| Branch Coverage | Measures whether different decision paths have been tested. |
 | Terminal Report | Displays coverage information in the terminal. |
-| HTML Report | Shows covered and uncovered code visually. |
-| Coverage Threshold | Sets the minimum acceptable coverage percentage. |
+| HTML Report | Provides a visual representation of covered and uncovered code. |
+| Coverage Threshold | Defines the minimum acceptable coverage percentage. |
 | `pytest-cov` | Pytest plugin used to measure code coverage. |
 | `--cov-report=term-missing` | Displays uncovered line numbers. |
 | `--cov-report=html` | Generates an HTML coverage report. |
 | `--cov-branch` | Enables branch coverage measurement. |
 | `--cov-fail-under=80` | Requires at least 80% coverage. |
-| `# pragma: no cover` | Excludes selected code from coverage measurement. |
-| `.coveragerc` | Stores reusable coverage settings. |
+| `# pragma: no cover` | Excludes selected lines from coverage measurement. |
+| `.coveragerc` | Stores reusable coverage configuration settings. |
 
 ## 7. Requirements
 
-The lab uses the following tools:
+The project uses the following tools:
 
-- Python 3
+- Python 3.13
 - pytest
 - pytest-cov
 - Visual Studio Code or another Python editor
 
-Install the dependencies:
+Install the required packages:
 
 ```bash
 pip install pytest pytest-cov
@@ -220,30 +340,40 @@ Run the complete access tests:
 python -m pytest --cov=access --cov-branch --cov-report=term-missing test_access_complete.py
 ```
 
-Generate an HTML coverage report:
+Generate an HTML report:
 
 ```bash
 python -m pytest --cov=shipping --cov-report=html test_shipping_complete.py
 ```
 
-Open the report on macOS:
+Open the HTML report:
 
 ```bash
 open htmlcov/index.html
 ```
 
-## 9. Test Results
+## 9. Final Test Results
 
-The complete test suite finished successfully.
+The complete test suite was executed using:
+
+```bash
+python -m pytest -v
+```
+
+**Actual terminal result:**
 
 | Test File | Result |
 |---|---:|
+| `test_access_complete.py` | 4 passed |
+| `test_access_weak.py` | 2 passed |
+| `test_misleading.py` | 1 passed |
 | `test_shipping.py` | 2 passed |
 | `test_shipping_complete.py` | 5 passed |
-| `test_access_weak.py` | 2 passed |
-| `test_access_complete.py` | 4 passed |
-| `test_misleading.py` | 1 passed |
 | **Total** | **14 passed** |
+
+```text
+14 passed in 0.01s
+```
 
 ### Coverage Summary
 
@@ -252,22 +382,18 @@ The complete test suite finished successfully.
 | `shipping.py` | 100% | 100% |
 | `access.py` | 100% | 100% |
 
-**Final Test Status:**
+The final shipping HTML coverage report confirmed:
 
-- Passed: 14
-- Failed: 0
-- Skipped: 0
-
-The uploaded shipping coverage report confirms:
-
-- 100% statement coverage.
-- 100% branch coverage.
 - 11 statements covered.
 - 0 missing statements.
+- 6 branches.
 - 0 partial branches.
+- 100% overall coverage.
+
+The access coverage report also reached 100% in the complete branch test run.
 
 ## 10. Conclusion
 
-This lab provided practical experience in measuring code coverage and improving test quality using pytest and pytest-cov. The exercises demonstrated how coverage reports can identify untested code and how branch coverage helps evaluate decision paths.
+This lab provided practical experience in measuring code coverage and improving test quality using pytest and pytest-cov. The exercises demonstrated how coverage reports help identify untested code and how branch coverage provides additional information about decision paths.
 
-It also showed that a high coverage percentage does not automatically guarantee reliable software. Meaningful assertions and well-designed test cases are necessary to verify that the program behaves correctly.
+The results also showed that passing tests and high coverage percentages do not automatically guarantee reliable software. Meaningful assertions and well-designed test cases are necessary to verify correct program behavior.
