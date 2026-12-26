@@ -213,8 +213,6 @@ The complete test suite was executed successfully.
 | XFailed | 0 |
 | **Total** | **25** |
 
-**Execution time:** 0.06 seconds
-
 ## Conclusion
 
 Successfully completed Lab 06 exercises and demonstrated mocking and test doubles using Python and pytest. Learned how to create mock objects, replace dependencies, verify interactions, and simulate exceptions and retry scenarios. These techniques help make unit tests faster, safer, and more reliable.
